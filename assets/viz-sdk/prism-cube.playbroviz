@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "id": "prism-cube",
+  "name": "Prism Cube",
+  "author": "BroSuite",
+  "scene": {
+    "background": "#090C24",
+    "trail": 0.12,
+    "layers": [
+      {
+        "type": "circle",
+        "x": 0.61,
+        "y": 0.5,
+        "radius": 0.41,
+        "fill": "#422369",
+        "opacity": { "input": "bass", "range": [0.12, 0.34], "smoothingMs": 85 },
+        "glow": 12
+      },
+      {
+        "type": "circle",
+        "x": 0.61,
+        "y": 0.5,
+        "radius": { "input": "beat", "range": [0.27, 0.39] },
+        "fill": "#3E237C",
+        "stroke": "#8570FB",
+        "opacity": 0.24
+      },
+      {
+        "type": "particles",
+        "x": 0.61,
+        "y": 0.5,
+        "emit": "beat",
+        "rate": 12,
+        "life": 0.6,
+        "speed": 0.48,
+        "radius": 0.005,
+        "hue": { "input": "saw", "range": [175, 535], "period": 7 },
+        "opacity": 0.65,
+        "blend": "screen"
+      },
+      {
+        "type": "cube",
+        "x": 0.61,
+        "y": 0.5,
+        "radius": { "input": "beat", "range": [0.225, 0.365] },
+        "rotateX": { "input": "saw", "range": [18, 378], "period": 9 },
+        "rotateY": { "input": "saw", "range": [30, 390], "period": 5.2 },
+        "rotate": { "input": "sine", "range": [-12, 12], "period": 5.8 },
+        "faceColors": ["#FF55A8", "#A978FF", "#44E6F6", "#78F078", "#FFCE54", "#FB795D"],
+        "stroke": "#F5E8FF"
+      }
+    ]
+  }
+}

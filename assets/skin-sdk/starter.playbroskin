@@ -1,0 +1,61 @@
+{
+  "formatVersion": 1,
+  "name": "Mint",
+  "design": {
+    "theme": {
+      "accent": "#80ECCC",
+      "windowColor": "#e0e0e0",
+      "font": "system"
+    },
+    "components": {
+      "trackInfo": {
+        "font": "humanist",
+        "fontSize": 14,
+        "weight": 650,
+        "boxShadow": {
+          "color": "#06102755",
+          "blur": 4,
+          "y": 1
+        },
+        "background": "#152239E8",
+        "color": "#F1F6FF",
+        "padding": 4,
+        "radius": 4
+      },
+      "artwork": {
+        "boxShadow": {
+          "color": "#06102755",
+          "blur": 4,
+          "y": 1
+        }
+      },
+      "brand": {
+        "font": "humanist",
+        "weight": 650,
+        "fontSize": 14
+      },
+      "open": {
+        "fontSize": 10
+      },
+      "folder": {
+        "fontSize": 10
+      },
+      "captions": {
+        "fontSize": 10
+      },
+      "visualMode": {
+        "fontSize": 10
+      },
+      "equalizerToggle": {
+        "fontSize": 10
+      },
+      "playlistClear": {
+        "fontSize": 10
+      },
+      "timeline": {
+        "font": "system",
+        "fontSize": 10
+      }
+    }
+  }
+}

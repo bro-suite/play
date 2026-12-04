@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>PlayBro Visualization SDK</title><style>body{font:16px/1.55 system-ui;max-width:900px;margin:2rem auto;padding:1rem;background:#111a27;color:#edf7ff}a{color:#a1efd8}nav{display:flex;flex-wrap:wrap;gap:1rem}pre{white-space:pre-wrap;font:inherit}</style><h1>PlayBro Visualization SDK</h1><p>Scenes may specify canvas opacity, blend and background. WebGL 3D foundation: <a href="3d-guide.html">3D guide</a>; import the Orbit Spectrum 3D file below.</p><nav><a href="path-engine-example.playbroviz" download>Path Engine example</a> <a href="audio-bindings-example.playbroviz" download>Audio bindings 3D</a> <a href="drum-lab.playbroviz" download>Drum Lab example</a> <a href="head-bop.playbroviz" download>Head Bop example</a> <a href="planets.playbroviz" download>Planets example</a> <a href="3d-guide.html">Planet texture credits and license</a> · <a href="orbit-spectrum-three.playbroviz" download>Orbit Spectrum 3D</a> <a download href="schema.json">JSON Schema</a> <a download href="starter.playbroviz">Starter</a> <a download href="orbital-swarm.playbroviz">Orbital Swarm</a> <a download href="signal-tunnel.playbroviz">Signal Tunnel</a> <a download href="AI-GUIDE.md">Complete AI guide</a><a href="prism-cube.playbroviz" download>Prism Cube</a></nav><pre>A .playbroviz is UTF-8 JSON. Create it in any editor or ask an AI to write it. No service or plugin is required. Open Visualizations (✦), select Import visualization, and choose one JSON or .playbroviz plus its optional images. The scene previews over the current music. Apply saves the active choice and quality. Close, Escape or click outside to restore the applied choice. Reimport the same id to replace its library entry. Export includes the images in one file. Delete removes the library entry. Follow skin or player restores automatic selection. The ⛶ beside ✦ sends only the visualizer into fullscreen. Exit with Escape or the system fullscreen control.
+
+## Structure and coordinates
+Required root fields: formatVersion (1), id (stable lowercase identifier, e.g. org.example.orbit), name (display name) and scene. Optional author and assets. scene requires 1–24 ordered layers. Optional background is a hex color, trail is 0–0.96 (0 clears each frame), mirror duplicates drawing horizontally, vertically or both, palette is own or skin. A skin palette is used when available, with the layer color as fallback. Hex colors are #RRGGBB or #RRGGBBAA.
+
+Each layer has type. x/y default to .5 and are fractions of canvas width/height. width/height default to .5 and use the same axes. radius defaults to .12 of the shorter side. rotate is degrees, opacity is 0–1, hue is degrees and replaces fill with an HSL color. Every one of these properties may be a number or a signal binding. Shapes are centered on x/y. fill defaults to cyan; stroke outlines paths and sets waveform or line color. gradient is a 2–8 color diagonal gradient for filled shapes and spectrum bars. blend is normal, add, screen or multiply. glow is a 0–16 pixel blur; low quality disables it and balanced caps it at 8. repeat distributes 1–48 copies across spread (fraction of width, default .5). index supplies each copy’s normalized position even if spread is zero. Later layers paint over earlier layers. The runtime clamps sizes and opacity to keep rendering bounded.
+
+## Layer types
+- circle, rectangle, polygon: filled shapes using radius or width/height. Polygon sides is 3–12, default 6.
+- line: diagonal across the layer’s width and height.
+- waveform: draws 128 recent samples across width, scaled by height.
+- spectrum: draws logarithmic bars from available FFT bins. count is 8–96, default 40.
+- particles: x/y is emitter origin. emit = continuous or beat; rate is particles per second or burst size (1–60). life is seconds (.1–8). speed is normalized canvas units per second (0–2). radius sets particle square size. Use one emitter per layer, without repeat.
+- image: requires texture, an assets/ reference. Stretched to width/height. Use opacity, rotations, repeats and blend to composite it with other layers.
+- cube: perspective cube. radius is a fraction of the shorter side (default .28, clamped to 0–.46). rotateX and rotateY are degrees or signal bindings (defaults 24 and 32). rotate rolls the projected cube. faceColors is an optional array of six hex colors ordered front, back, right, left, top, bottom. When omitted, the faces use the layer fill or hue, or the skin palette. Use stroke for the outline. A beat binding on radius creates a kick pulse. See Prism Cube for a full example.
+
+## Signals and animation
+A binding is {&quot;input&quot;:&quot;bass&quot;,&quot;range&quot;:[0.06,0.32],&quot;smoothingMs&quot;:120}. The 0–1 signal is mapped linearly to the output range, which may descend. rms, peak, left, right represent dynamics. bass (20–180 Hz), mid (180–2400 Hz), treble (2400–15000 Hz) average spectral bins. band requires hz: [low,high] in ascending order, 20–20000 Hz. Resolution depends on the analysis window and sample rate. beat is a short decay after a detected bass transient, not a BPM measurement. sine and saw use period in seconds (.1–120, default 1) and optional phase (0–1). index maps 0–1 across duplicates. smoothingMs (0–3000) smooths all signals except index. Optional curve is 2–24 output values between 0 and 1, evenly spaced, linearly interpolated before smoothing. This allows eased or stepped-looking animation with compact JSON.
+
+## Texture files and safety
+Select ordinary PNG, WebP or JPEG alongside the JSON. Name a layer’s texture &quot;assets/photo.png&quot; and select photo.png. Filenames use ASCII letters/digits, hyphen, underscore and lowercase extension. Exports store assets as matching data:image/png, data:image/webp or data:image/jpeg Base64 URLs. No manual encoding is required. Limits: 12 images, 2048 × 2048 per image, 6 MB selected files, 5 MB combined encoded assets, 30 library entries. Arbitrary code, shaders, HTML, SVG and network URLs are rejected. Repetition budget: sum repeat × 6 for waveform, spectrum and cube, and repeat × 1 for other layers, at most 300. No repeated particle layer.
+
+Quality modes cap scene rendering at 20/30/60 fps, resolution at 360×220 / 640×400 / 1080×640, and total live particles at 48/140/320. These are ceilings, not performance guarantees. Canvas 2D rendering suspends when playback pauses or the visualizer is hidden. Masking, continuous rendering and particles all consume resources; start with low quality if needed.
+
+## Using skins
+The skin chooses the canvas location and style. The visualization supplies what it draws. Set scene.palette to skin to use the skin colors. Skin SDK&#x27;s visualizer.defaultId can name an installed visualization, or spectrum, scope, vu or off. A manual visualizer selection takes priority. If the requested custom scene is missing, Spectrum remains available. Existing skins retain their built-in spectrum options.
+
+## Validation and troubleshooting
+Validate JSON with Draft 2020-12 and the schema below. PlayBro also checks image signatures, references, size, frequency ordering and rendering budget. For an unknown-property error, use the path to find the field in this guide. For a missing image, check the exact case and select it together with the JSON. For a blank scene, verify music is playing, the visualizer is visible and bindings produce nonzero opacity and size. Test with bass-heavy and quiet tracks, a narrow window, a different skin and fullscreen. Reimport after each edit; use the same id for each iteration.
+
+## Instructions for an AI
+Use this entire guide and schema as the format contract. Given a design brief, return one valid .playbroviz JSON file. If the design needs graphics, provide separate supported images and exact assets/ references, or a self-contained export. Do not invent properties, write scripts, use a service, or require PlayBro source. Prefer signal bindings and explicit layer order. Design a distinctive composition using several kinds of visual elements and keep inside the rendering budget. If attachments are unavailable, return the JSON and state the intended filename outside it. Validate against the schema and all cross-field rules above.
+
+Minimal bass-driven scene:
+
+```json
+{
+  &quot;formatVersion&quot;: 1,
+  &quot;id&quot;: &quot;starter&quot;,
+  &quot;name&quot;: &quot;Bass Orbit&quot;,
+  &quot;scene&quot;: {
+    &quot;background&quot;: &quot;#0B1020&quot;,
+    &quot;layers&quot;: [
+      {
+        &quot;type&quot;: &quot;circle&quot;,
+        &quot;radius&quot;: {
+          &quot;input&quot;: &quot;bass&quot;,
+          &quot;range&quot;: [
+            0.06,
+            0.32
+          ],
+          &quot;smoothingMs&quot;: 120
+        },
+        &quot;fill&quot;: &quot;#6EE7FF&quot;
+      }
+    ]
+  }
+}
+```
+</pre>

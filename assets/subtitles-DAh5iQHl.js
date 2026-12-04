@@ -1,0 +1,3 @@
+function e(e){let t=[],n=`(\\d{2,}:\\d{2}:\\d{2}[,.]\\d{3})`,r=RegExp(`^`+n+`\\s+-->\\s+`+n),i=e=>e.replace(`,`,`.`).split(`:`).reduce((e,t)=>e*60+Number(t),0);for(let n of e.replace(/\r/g,``).trim().split(/\n\s*\n/)){let e=n.split(`
+`),a=e.findIndex(e=>r.test(e)),o=a<0?null:r.exec(e[a]);if(!o)continue;let s=i(o[1]),c=i(o[2]);c>s&&t.push(new VTTCue(s,c,e.slice(a+1).join(`
+`)))}return t}export{e as parseSrt};

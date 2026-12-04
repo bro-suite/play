@@ -1,0 +1,540 @@
+{
+  "formatVersion": 1,
+  "id": "net.brosuite.cosmic-reactor",
+  "name": "Cosmic Reactor",
+  "author": "BroSuite",
+  "scene": {
+    "renderer": "webgl3d",
+    "background": "#000000",
+    "layers": [],
+    "canvas": {
+      "opacity": 1,
+      "blend": "normal",
+      "background": "#000000"
+    },
+    "camera": {
+      "duration": 80,
+      "keys": [
+        {
+          "time": 0,
+          "position": [
+            0,
+            6,
+            14
+          ],
+          "lookAt": [
+            0,
+            2,
+            0
+          ],
+          "fov": 54,
+          "roll": 0
+        },
+        {
+          "time": 12,
+          "position": [
+            9,
+            4,
+            8
+          ],
+          "lookAt": [
+            0,
+            2,
+            0
+          ],
+          "fov": 65,
+          "roll": -5
+        },
+        {
+          "time": 19,
+          "position": [
+            6,
+            2,
+            4
+          ],
+          "lookAt": [
+            0,
+            2,
+            0
+          ],
+          "fov": 68,
+          "roll": 4
+        },
+        {
+          "time": 28,
+          "position": [
+            0,
+            8,
+            7
+          ],
+          "lookAt": [
+            0,
+            2,
+            0
+          ],
+          "fov": 58,
+          "roll": 0
+        },
+        {
+          "time": 40,
+          "position": [
+            -8,
+            4,
+            6
+          ],
+          "lookAt": [
+            0,
+            2,
+            0
+          ],
+          "fov": 64,
+          "roll": 5
+        },
+        {
+          "time": 47,
+          "position": [
+            -5,
+            1,
+            3
+          ],
+          "lookAt": [
+            0,
+            2,
+            0
+          ],
+          "fov": 70,
+          "roll": -4
+        },
+        {
+          "time": 58,
+          "position": [
+            0,
+            9,
+            -7
+          ],
+          "lookAt": [
+            0,
+            2,
+            0
+          ],
+          "fov": 57,
+          "roll": 2
+        },
+        {
+          "time": 70,
+          "position": [
+            9,
+            4,
+            -5
+          ],
+          "lookAt": [
+            0,
+            2,
+            0
+          ],
+          "fov": 65,
+          "roll": -3
+        },
+        {
+          "time": 80,
+          "position": [
+            0,
+            6,
+            14
+          ],
+          "lookAt": [
+            0,
+            2,
+            0
+          ],
+          "fov": 54,
+          "roll": 0
+        }
+      ],
+      "path": "flight",
+      "bindings": {
+        "speed": {
+          "source": "beat",
+          "multiplier": 0.2,
+          "min": 0,
+          "max": 0.2,
+          "attack": 0.1,
+          "decay": 0.5
+        }
+      }
+    },
+    "paths": [
+      {
+        "id": "flight",
+        "type": "catmullRom",
+        "closed": true,
+        "loop": true,
+        "duration": 80,
+        "points": [
+          [
+            0,
+            6,
+            14
+          ],
+          [
+            9,
+            4,
+            8
+          ],
+          [
+            6,
+            2,
+            4
+          ],
+          [
+            0,
+            8,
+            7
+          ],
+          [
+            -8,
+            4,
+            6
+          ],
+          [
+            -5,
+            1,
+            3
+          ],
+          [
+            0,
+            9,
+            -7
+          ],
+          [
+            9,
+            4,
+            -5
+          ]
+        ]
+      },
+      {
+        "id": "satellite",
+        "type": "catmullRom",
+        "closed": true,
+        "loop": true,
+        "duration": 18,
+        "points": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            -3,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            -3
+          ]
+        ]
+      }
+    ],
+    "lighting": {
+      "intensity": 0.9,
+      "bindings": {
+        "intensity": {
+          "source": "bass",
+          "multiplier": 0.15,
+          "min": 0,
+          "max": 0.15,
+          "attack": 0.1,
+          "decay": 0.5
+        }
+      }
+    },
+    "objects": [
+      {
+        "type": "group",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "color": "#ffffff",
+        "id": "reactor",
+        "bindings": {
+          "rotationY": {
+            "source": "bass",
+            "multiplier": 12,
+            "min": 0,
+            "max": 12,
+            "attack": 0.1,
+            "decay": 0.5
+          }
+        }
+      },
+      {
+        "type": "sphere",
+        "position": [
+          0,
+          1,
+          0
+        ],
+        "scale": [
+          2,
+          2,
+          2
+        ],
+        "color": "#39d8ff",
+        "parent": "reactor",
+        "segments": 24,
+        "emission": 0.18,
+        "bindings": {
+          "scaleX": {
+            "source": "bass",
+            "multiplier": 0.4,
+            "min": 0,
+            "max": 0.4,
+            "attack": 0.1,
+            "decay": 0.5
+          },
+          "scaleY": {
+            "source": "bass",
+            "multiplier": 0.4,
+            "min": 0,
+            "max": 0.4,
+            "attack": 0.1,
+            "decay": 0.5
+          },
+          "scaleZ": {
+            "source": "bass",
+            "multiplier": 0.4,
+            "min": 0,
+            "max": 0.4,
+            "attack": 0.1,
+            "decay": 0.5
+          }
+        }
+      },
+      {
+        "type": "group",
+        "position": [
+          0,
+          2,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "color": "#ffffff",
+        "id": "rings",
+        "parent": "reactor",
+        "pivot": [
+          0,
+          0,
+          0
+        ],
+        "bindings": {
+          "rotationZ": {
+            "source": "mid",
+            "multiplier": 18,
+            "min": 0,
+            "max": 18,
+            "attack": 0.1,
+            "decay": 0.5
+          }
+        }
+      },
+      {
+        "type": "torus",
+        "position": [
+          -0.0,
+          -0.15,
+          0
+        ],
+        "scale": [
+          5,
+          0.3,
+          5
+        ],
+        "color": "#b54aff",
+        "parent": "rings",
+        "segments": 24,
+        "tube": 0.28,
+        "emission": 0.16
+      },
+      {
+        "type": "torus",
+        "position": [
+          0,
+          -0.15,
+          0
+        ],
+        "scale": [
+          4.2,
+          0.3,
+          4.2
+        ],
+        "color": "#f75db5",
+        "parent": "rings",
+        "rotation": [
+          65,
+          0,
+          20
+        ],
+        "segments": 24,
+        "tube": 0.2,
+        "emission": 0.15
+      },
+      {
+        "type": "torus",
+        "position": [
+          0,
+          -0.15,
+          0
+        ],
+        "scale": [
+          5.8,
+          0.25,
+          5.8
+        ],
+        "color": "#35bfff",
+        "parent": "rings",
+        "rotation": [
+          -55,
+          0,
+          -15
+        ],
+        "segments": 24,
+        "tube": 0.16,
+        "emission": 0.15
+      },
+      {
+        "type": "sphere",
+        "position": [
+          0,
+          1.8,
+          0
+        ],
+        "scale": [
+          0.45,
+          0.45,
+          0.45
+        ],
+        "color": "#ffb456",
+        "parent": "reactor",
+        "path": "satellite",
+        "orientToPath": true,
+        "segments": 12,
+        "bindings": {
+          "pathSpeed": {
+            "source": "beat",
+            "multiplier": 0.3,
+            "min": 0,
+            "max": 0.3,
+            "attack": 0.1,
+            "decay": 0.5
+          }
+        }
+      },
+      {
+        "type": "cylinder",
+        "position": [
+          -4,
+          -0.4,
+          0
+        ],
+        "scale": [
+          0.3,
+          0.8,
+          0.3
+        ],
+        "color": "#55aaff",
+        "count": 20,
+        "spacing": 0.42,
+        "segments": 12,
+        "bindings": {
+          "scaleY": {
+            "source": "mid",
+            "multiplier": 0.4,
+            "min": 0,
+            "max": 0.4,
+            "attack": 0.1,
+            "decay": 0.5
+          }
+        }
+      },
+      {
+        "type": "cone",
+        "position": [
+          3,
+          1,
+          2
+        ],
+        "scale": [
+          0.6,
+          1.2,
+          0.6
+        ],
+        "color": "#ff6a8f",
+        "parent": "reactor",
+        "pivot": [
+          0,
+          0.5,
+          0
+        ],
+        "bindings": {
+          "rotationZ": {
+            "source": "treble",
+            "multiplier": 30,
+            "min": 0,
+            "max": 30,
+            "attack": 0.1,
+            "decay": 0.5
+          }
+        }
+      },
+      {
+        "type": "pyramid",
+        "position": [
+          -3,
+          1,
+          -2
+        ],
+        "scale": [
+          0.7,
+          1,
+          0.7
+        ],
+        "color": "#9c7cff",
+        "parent": "reactor",
+        "pivot": [
+          0,
+          0.5,
+          0
+        ],
+        "bindings": {
+          "rotationX": {
+            "source": "bass",
+            "multiplier": 25,
+            "min": 0,
+            "max": 25,
+            "attack": 0.1,
+            "decay": 0.5
+          }
+        }
+      }
+    ]
+  }
+}

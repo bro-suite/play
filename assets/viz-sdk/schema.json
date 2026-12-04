@@ -1,0 +1,1816 @@
+{
+  "type": "object",
+  "properties": {
+    "formatVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[a-z][a-z0-9._-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 9,
+          "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+        },
+        "trail": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.96
+        },
+        "mirror": {
+          "enum": [
+            "none",
+            "horizontal",
+            "vertical",
+            "both"
+          ]
+        },
+        "palette": {
+          "enum": [
+            "own",
+            "skin"
+          ]
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          },
+          "minItems": 0,
+          "maxItems": 24
+        },
+        "renderer": {
+          "enum": [
+            "canvas2d",
+            "webgl3d"
+          ]
+        },
+        "camera": {
+          "type": "object",
+          "properties": {
+            "duration": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 3600
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "time": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3600
+                  },
+                  "position": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -1000,
+                      "maximum": 1000
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "lookAt": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -1000,
+                      "maximum": 1000
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "fov": {
+                    "type": "number",
+                    "minimum": 15,
+                    "maximum": 120
+                  },
+                  "roll": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  "anchor": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 48,
+                    "pattern": "^[a-zA-Z0-9_-]+$"
+                  }
+                },
+                "required": [
+                  "time",
+                  "position",
+                  "lookAt",
+                  "fov"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2,
+              "maxItems": 32
+            },
+            "bindings": {
+              "type": "object",
+              "properties": {
+                "speed": {
+                  "$ref": "#/$defs/audioBinding3d"
+                },
+                "fov": {
+                  "$ref": "#/$defs/audioBinding3d"
+                }
+              },
+              "additionalProperties": false
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 48,
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            },
+            "lookAtObject": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 48,
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            },
+            "followPathDirection": {
+              "enum": [
+                true,
+                false
+              ]
+            }
+          },
+          "required": [
+            "duration",
+            "keys"
+          ],
+          "additionalProperties": false
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "enum": [
+                  "box",
+                  "plane",
+                  "sphere",
+                  "torus",
+                  "cylinder",
+                  "cone",
+                  "pyramid",
+                  "group",
+                  "number3d",
+                  "text3d"
+                ]
+              },
+              "position": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000,
+                  "maximum": 1000
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rotation": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000,
+                  "maximum": 1000
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "scale": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000,
+                  "maximum": 1000
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "minLength": 7,
+                "maxLength": 7
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 96
+              },
+              "spacing": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "fft": {
+                "type": "object",
+                "properties": {
+                  "low": {
+                    "type": "number",
+                    "minimum": 20,
+                    "maximum": 20000
+                  },
+                  "high": {
+                    "type": "number",
+                    "minimum": 20,
+                    "maximum": 20000
+                  },
+                  "min": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "max": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "attack": {
+                    "type": "number",
+                    "minimum": 0.001,
+                    "maximum": 10
+                  },
+                  "decay": {
+                    "type": "number",
+                    "minimum": 0.001,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "low",
+                  "high",
+                  "min",
+                  "max",
+                  "attack",
+                  "decay"
+                ],
+                "additionalProperties": false
+              },
+              "gradient": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 7,
+                  "maxLength": 7,
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "minItems": 2,
+                "maxItems": 8
+              },
+              "bindings": {
+                "type": "object",
+                "properties": {
+                  "positionX": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "positionY": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "positionZ": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "rotationX": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "rotationY": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "rotationZ": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "scaleX": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "scaleY": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "scaleZ": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "colorR": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "colorG": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "colorB": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "emission": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "opacity": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "pathSpeed": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "emission": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48,
+                "pattern": "^[a-zA-Z0-9_-]+$"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48,
+                "pattern": "^[a-zA-Z0-9_-]+$"
+              },
+              "orientToPath": {
+                "enum": [
+                  true,
+                  false
+                ]
+              },
+              "parent": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48,
+                "pattern": "^[a-zA-Z0-9_-]+$"
+              },
+              "pivot": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000,
+                  "maximum": 1000
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "segments": {
+                "type": "integer",
+                "minimum": 6,
+                "maximum": 32
+              },
+              "tube": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 0.8
+              },
+              "spin": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000,
+                  "maximum": 1000
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "texture": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "pattern": "^assets/[A-Za-z0-9_.-]+$"
+              },
+              "textureTiling": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0.01,
+                  "maximum": 16
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "textureOffset": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -16,
+                  "maximum": 16
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "arc": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 360
+              },
+              "startAngle": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360
+              },
+              "eventColor": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "source": {
+                    "enum": [
+                      "kickHit",
+                      "snareHit",
+                      "drumHit",
+                      "labOriginal",
+                      "labSuperFlux",
+                      "labNmf",
+                      "labHybrid",
+                      "labBass60",
+                      "labBass120",
+                      "labBassEnergy",
+                      "labBassEnvelope",
+                      "labBeat"
+                    ]
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "minLength": 7,
+                    "maxLength": 7
+                  },
+                  "holdMs": {
+                    "type": "number",
+                    "minimum": 10,
+                    "maximum": 1000
+                  }
+                },
+                "required": [
+                  "source",
+                  "color",
+                  "holdMs"
+                ]
+              },
+              "number": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "rounding",
+                  "extrusion",
+                  "bevel",
+                  "spacing",
+                  "alignment"
+                ],
+                "properties": {
+                  "source": {
+                    "enum": [
+                      "bass",
+                      "mid",
+                      "treble",
+                      "rms",
+                      "peak",
+                      "left",
+                      "right",
+                      "beat",
+                      "currentTime",
+                      "duration",
+                      "remainingTime",
+                      "trackProgress",
+                      "introPhase",
+                      "outroPhase",
+                      "bpm",
+                      "confidence",
+                      "beatPhase",
+                      "beatCount",
+                      "beatDuration",
+                      "onset",
+                      "kick",
+                      "snare",
+                      "hihat",
+                      "beatPulse",
+                      "rhythmPulse",
+                      "kickHit",
+                      "snareHit",
+                      "drumHit",
+                      "labBpm",
+                      "labConfidence",
+                      "labBeatPhase",
+                      "labBass60",
+                      "labBass120",
+                      "labBassEnergy",
+                      "labBassEnvelope",
+                      "bpmReliable"
+                    ]
+                  },
+                  "rounding": {
+                    "enum": [
+                      "round",
+                      "floor",
+                      "ceil"
+                    ]
+                  },
+                  "extrusion": {
+                    "type": "number",
+                    "minimum": 0.05,
+                    "maximum": 2
+                  },
+                  "bevel": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 0.2
+                  },
+                  "spacing": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 2
+                  },
+                  "alignment": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "font": {
+                    "enum": [
+                      "sans",
+                      "serif"
+                    ]
+                  }
+                }
+              },
+              "visibility": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "op",
+                  "value"
+                ],
+                "properties": {
+                  "source": {
+                    "enum": [
+                      "bass",
+                      "mid",
+                      "treble",
+                      "rms",
+                      "peak",
+                      "left",
+                      "right",
+                      "beat",
+                      "currentTime",
+                      "duration",
+                      "remainingTime",
+                      "trackProgress",
+                      "introPhase",
+                      "outroPhase",
+                      "bpm",
+                      "confidence",
+                      "beatPhase",
+                      "beatCount",
+                      "beatDuration",
+                      "onset",
+                      "kick",
+                      "snare",
+                      "hihat",
+                      "beatPulse",
+                      "rhythmPulse",
+                      "kickHit",
+                      "snareHit",
+                      "drumHit",
+                      "labBpm",
+                      "labConfidence",
+                      "labBeatPhase",
+                      "labBass60",
+                      "labBass120",
+                      "labBassEnergy",
+                      "labBassEnvelope",
+                      "bpmReliable"
+                    ]
+                  },
+                  "op": {
+                    "enum": [
+                      "gt",
+                      "gte",
+                      "lt",
+                      "lte"
+                    ]
+                  },
+                  "value": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  }
+                }
+              },
+              "text3d": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text",
+                  "font",
+                  "size",
+                  "extrusion",
+                  "spacing",
+                  "alignment"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "font": {
+                    "enum": [
+                      "sans",
+                      "serif"
+                    ]
+                  },
+                  "size": {
+                    "type": "number",
+                    "minimum": 0.1,
+                    "maximum": 20
+                  },
+                  "extrusion": {
+                    "type": "number",
+                    "minimum": 0.05,
+                    "maximum": 2
+                  },
+                  "spacing": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 2
+                  },
+                  "alignment": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  }
+                }
+              },
+              "material": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "preset": {
+                    "enum": [
+                      "gold",
+                      "chrome",
+                      "iron",
+                      "plastic",
+                      "wood"
+                    ]
+                  },
+                  "metallic": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "roughness": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "specular": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            },
+            "required": [
+              "type",
+              "position",
+              "scale",
+              "color"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 24
+        },
+        "canvas": {
+          "type": "object",
+          "properties": {
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "blend": {
+              "enum": [
+                "normal",
+                "multiply",
+                "screen",
+                "overlay",
+                "darken",
+                "lighten"
+              ]
+            },
+            "background": {
+              "type": "string",
+              "minLength": 7,
+              "maxLength": 9,
+              "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "lighting": {
+          "type": "object",
+          "properties": {
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "bindings": {
+              "type": "object",
+              "properties": {
+                "intensity": {
+                  "$ref": "#/$defs/audioBinding3d"
+                },
+                "speed": {
+                  "$ref": "#/$defs/audioBinding3d"
+                }
+              },
+              "additionalProperties": false
+            },
+            "position": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": -1000,
+                "maximum": 1000
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 48,
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48,
+                "pattern": "^[a-zA-Z0-9_-]+$"
+              },
+              "type": {
+                "enum": [
+                  "catmullRom",
+                  "bezier"
+                ]
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "minItems": 2,
+                "maxItems": 64
+              },
+              "duration": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 3600
+              },
+              "closed": {
+                "enum": [
+                  true,
+                  false
+                ]
+              },
+              "loop": {
+                "enum": [
+                  true,
+                  false
+                ]
+              },
+              "easing": {
+                "enum": [
+                  "linear",
+                  "smoothstep"
+                ]
+              },
+              "keys": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "time": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 3600
+                    },
+                    "progress": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "easing": {
+                      "enum": [
+                        "linear",
+                        "smoothstep"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "time",
+                    "progress"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2,
+                "maxItems": 32
+              },
+              "line": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "minLength": 7,
+                    "maxLength": 7
+                  },
+                  "opacity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "samples": {
+                    "type": "integer",
+                    "minimum": 8,
+                    "maximum": 256
+                  }
+                },
+                "required": [
+                  "color"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "points",
+              "duration"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "emitters": {
+          "type": "array",
+          "maxItems": 8,
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "position",
+              "velocity",
+              "spread",
+              "rate",
+              "lifetime",
+              "maxParticles",
+              "size",
+              "color"
+            ],
+            "properties": {
+              "position": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000,
+                  "maximum": 1000
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "velocity": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000,
+                  "maximum": 1000
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "spread": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1000,
+                  "maximum": 1000
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "rate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 200
+              },
+              "lifetime": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 300
+              },
+              "maxParticles": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 512
+              },
+              "size": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "minLength": 7,
+                "maxLength": 7
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "bindings": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "rate": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  },
+                  "size": {
+                    "$ref": "#/$defs/audioBinding3d"
+                  }
+                }
+              },
+              "shape": {
+                "enum": [
+                  "disk",
+                  "sphereShell"
+                ]
+              }
+            }
+          }
+        },
+        "timeline": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "intro": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "seconds",
+                    "fraction"
+                  ]
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3600
+                }
+              },
+              "required": [
+                "unit",
+                "value"
+              ]
+            },
+            "outro": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "seconds",
+                    "fraction"
+                  ]
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3600
+                }
+              },
+              "required": [
+                "unit",
+                "value"
+              ]
+            },
+            "introCamera": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "position": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "lookAt": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "fov": {
+                  "type": "number",
+                  "minimum": 15,
+                  "maximum": 120
+                },
+                "roll": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                }
+              },
+              "required": [
+                "position",
+                "lookAt",
+                "fov"
+              ]
+            },
+            "outroCamera": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "position": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "lookAt": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "fov": {
+                  "type": "number",
+                  "minimum": 15,
+                  "maximum": 120
+                },
+                "roll": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                }
+              },
+              "required": [
+                "position",
+                "lookAt",
+                "fov"
+              ]
+            }
+          },
+          "required": [
+            "intro",
+            "outro"
+          ]
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "texture": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^assets/[A-Za-z0-9_.-]+$"
+            },
+            "orientation": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            },
+            "brightness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            }
+          },
+          "required": [
+            "texture"
+          ]
+        },
+        "labels": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "minLength": 7,
+                "maxLength": 7
+              },
+              "visibility": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "op",
+                  "value"
+                ],
+                "properties": {
+                  "source": {
+                    "enum": [
+                      "bass",
+                      "mid",
+                      "treble",
+                      "rms",
+                      "peak",
+                      "left",
+                      "right",
+                      "beat",
+                      "currentTime",
+                      "duration",
+                      "remainingTime",
+                      "trackProgress",
+                      "introPhase",
+                      "outroPhase",
+                      "bpm",
+                      "confidence",
+                      "beatPhase",
+                      "beatCount",
+                      "beatDuration",
+                      "onset",
+                      "kick",
+                      "snare",
+                      "hihat",
+                      "beatPulse",
+                      "rhythmPulse",
+                      "kickHit",
+                      "snareHit",
+                      "drumHit",
+                      "labBpm",
+                      "labConfidence",
+                      "labBeatPhase",
+                      "labBass60",
+                      "labBass120",
+                      "labBassEnergy",
+                      "labBassEnvelope",
+                      "bpmReliable"
+                    ]
+                  },
+                  "op": {
+                    "enum": [
+                      "gt",
+                      "gte",
+                      "lt",
+                      "lte"
+                    ]
+                  },
+                  "value": {
+                    "type": "number",
+                    "minimum": -1000,
+                    "maximum": 1000
+                  }
+                }
+              },
+              "size": {
+                "type": "number",
+                "minimum": 6,
+                "maximum": 128
+              },
+              "alignment": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ]
+              },
+              "fontFamily": {
+                "enum": [
+                  "system",
+                  "sans-serif",
+                  "serif",
+                  "monospace"
+                ]
+              },
+              "fontWeight": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 900
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "rotation": {
+                "type": "number",
+                "minimum": -360,
+                "maximum": 360
+              },
+              "shadow": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "color",
+                  "blur",
+                  "x",
+                  "y"
+                ],
+                "properties": {
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "minLength": 7,
+                    "maxLength": 7
+                  },
+                  "blur": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 40
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": -40,
+                    "maximum": 40
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": -40,
+                    "maximum": 40
+                  }
+                }
+              }
+            },
+            "required": [
+              "text",
+              "x",
+              "y",
+              "color"
+            ]
+          }
+        },
+        "detectorGraph": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "seconds": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 8
+            },
+            "refractoryMs": {
+              "type": "number",
+              "minimum": 40,
+              "maximum": 500
+            },
+            "hysteresis": {
+              "type": "number",
+              "minimum": 1.01,
+              "maximum": 1.4
+            },
+            "bpmSourceControl": {
+              "enum": [
+                true,
+                false
+              ]
+            }
+          },
+          "required": [
+            "seconds",
+            "refractoryMs",
+            "hysteresis"
+          ]
+        },
+        "tempoDisplay": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 48
+            },
+            "confidenceLabel": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 48
+            },
+            "estimatingText": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 48
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "title",
+            "confidenceLabel",
+            "estimatingText"
+          ]
+        },
+        "reflectionEnvironment": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "texture": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^assets/[A-Za-z0-9_.-]+$"
+            },
+            "orientation": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            },
+            "brightness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            }
+          },
+          "required": [
+            "texture"
+          ]
+        }
+      },
+      "required": [
+        "layers"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100,
+        "pattern": "^assets/[a-zA-Z0-9_-]+\\.(png|webp|jpe?g)$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2800000,
+        "pattern": "^data:image/(png|webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$"
+      },
+      "maxProperties": 12
+    }
+  },
+  "required": [
+    "formatVersion",
+    "id",
+    "name",
+    "scene"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "value": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": -720,
+          "maximum": 720
+        },
+        {
+          "$ref": "#/$defs/binding"
+        }
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "enum": [
+            "rms",
+            "peak",
+            "left",
+            "right",
+            "bass",
+            "mid",
+            "treble",
+            "band",
+            "beat",
+            "sine",
+            "saw",
+            "index",
+            "labBass60",
+            "labBass120",
+            "labBassEnergy",
+            "labBassEnvelope",
+            "bpm",
+            "confidence",
+            "beatPhase",
+            "bpmReliable"
+          ]
+        },
+        "range": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -720,
+            "maximum": 720
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "hz": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 20000
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "period": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 120
+        },
+        "smoothingMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3000
+        },
+        "phase": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "curve": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 24
+        }
+      },
+      "required": [
+        "input",
+        "range"
+      ],
+      "additionalProperties": false
+    },
+    "layer": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "circle",
+            "rectangle",
+            "polygon",
+            "line",
+            "waveform",
+            "spectrum",
+            "particles",
+            "image",
+            "cube"
+          ]
+        },
+        "x": {
+          "$ref": "#/$defs/value"
+        },
+        "y": {
+          "$ref": "#/$defs/value"
+        },
+        "width": {
+          "$ref": "#/$defs/value"
+        },
+        "height": {
+          "$ref": "#/$defs/value"
+        },
+        "radius": {
+          "$ref": "#/$defs/value"
+        },
+        "rotate": {
+          "$ref": "#/$defs/value"
+        },
+        "opacity": {
+          "$ref": "#/$defs/value"
+        },
+        "hue": {
+          "$ref": "#/$defs/value"
+        },
+        "fill": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 9,
+          "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+        },
+        "stroke": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 9,
+          "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+        },
+        "gradient": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 9,
+            "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+          },
+          "minItems": 2,
+          "maxItems": 8
+        },
+        "blend": {
+          "enum": [
+            "normal",
+            "add",
+            "screen",
+            "multiply"
+          ]
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 48
+        },
+        "spread": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sides": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 12
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 96
+        },
+        "glow": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "texture": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^assets/[a-zA-Z0-9_-]+\\.(png|webp|jpe?g)$"
+        },
+        "emit": {
+          "enum": [
+            "beat",
+            "continuous"
+          ]
+        },
+        "rate": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "life": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 8
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "rotateX": {
+          "$ref": "#/$defs/value"
+        },
+        "rotateY": {
+          "$ref": "#/$defs/value"
+        },
+        "faceColors": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 9,
+            "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+          }
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "audioBinding3d": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "enum": [
+            "bass",
+            "mid",
+            "treble",
+            "rms",
+            "peak",
+            "left",
+            "right",
+            "beat",
+            "band",
+            "currentTime",
+            "duration",
+            "remainingTime",
+            "trackProgress",
+            "introPhase",
+            "outroPhase",
+            "bpm",
+            "confidence",
+            "beatPhase",
+            "beatCount",
+            "beatDuration",
+            "onset",
+            "kick",
+            "snare",
+            "hihat",
+            "beatPulse",
+            "rhythmPulse",
+            "kickHit",
+            "snareHit",
+            "drumHit",
+            "labBpm",
+            "labConfidence",
+            "labBeatPhase",
+            "labBass60",
+            "labBass120",
+            "labBassEnergy",
+            "labBassEnvelope",
+            "bpmReliable"
+          ]
+        },
+        "hz": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 20,
+            "maximum": 20000
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "multiplier": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "offset": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "min": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "max": {
+          "type": "number",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "attack": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 10
+        },
+        "decay": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 10
+        },
+        "modulate": {
+          "enum": [
+            "rms",
+            "bass",
+            "mid",
+            "treble",
+            "peak",
+            "confidence",
+            "onset",
+            "kick",
+            "snare",
+            "hihat"
+          ]
+        },
+        "anticipation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.3
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

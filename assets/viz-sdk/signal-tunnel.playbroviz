@@ -1,0 +1,80 @@
+{
+  "formatVersion": 1,
+  "id": "signal-tunnel",
+  "name": "Signal Tunnel",
+  "scene": {
+    "background": "#021B25",
+    "trail": 0.86,
+    "mirror": "vertical",
+    "palette": "skin",
+    "layers": [
+      {
+        "type": "waveform",
+        "x": 0.5,
+        "y": 0.32,
+        "width": 1.12,
+        "height": {
+          "input": "rms",
+          "range": [
+            0.3,
+            1.3
+          ]
+        },
+        "rotate": {
+          "input": "sine",
+          "range": [
+            -16,
+            16
+          ],
+          "period": 8
+        },
+        "stroke": "#41E1A0",
+        "blend": "add"
+      },
+      {
+        "type": "rectangle",
+        "x": 0.5,
+        "y": 0.37,
+        "width": {
+          "input": "index",
+          "range": [
+            0.15,
+            0.8
+          ]
+        },
+        "height": {
+          "input": "bass",
+          "range": [
+            0.025,
+            0.28
+          ]
+        },
+        "repeat": 10,
+        "spread": 0,
+        "rotate": {
+          "input": "index",
+          "range": [
+            -35,
+            35
+          ]
+        },
+        "opacity": 0.15,
+        "gradient": [
+          "#05236E",
+          "#40CDC7"
+        ],
+        "blend": "screen"
+      },
+      {
+        "type": "spectrum",
+        "x": 0.5,
+        "y": 0.2,
+        "width": 0.9,
+        "height": 0.35,
+        "count": 30,
+        "fill": "#45B8F5",
+        "opacity": 0.48
+      }
+    ]
+  }
+}

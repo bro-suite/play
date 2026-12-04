@@ -1,0 +1,592 @@
+{
+  "formatVersion": 1,
+  "id": "net.brosuite.orbit-spectrum-3d",
+  "name": "Orbit Spectrum 3D",
+  "author": "BroSuite",
+  "scene": {
+    "renderer": "webgl3d",
+    "background": "#000000",
+    "layers": [],
+    "camera": {
+      "duration": 108,
+      "keys": [
+        {
+          "time": 0,
+          "position": [
+            0,
+            8,
+            17
+          ],
+          "lookAt": [
+            0,
+            2,
+            0
+          ],
+          "fov": 52,
+          "roll": 0
+        },
+        {
+          "time": 9,
+          "position": [
+            11,
+            7,
+            5
+          ],
+          "lookAt": [
+            1,
+            2,
+            0
+          ],
+          "fov": 62,
+          "roll": -5
+        },
+        {
+          "time": 14,
+          "position": [
+            12,
+            5.9,
+            1.8
+          ],
+          "lookAt": [
+            -5,
+            2,
+            0
+          ],
+          "fov": 69,
+          "roll": -3
+        },
+        {
+          "time": 19,
+          "position": [
+            -9,
+            5.7,
+            1.5
+          ],
+          "lookAt": [
+            -11,
+            2,
+            0
+          ],
+          "fov": 66,
+          "roll": 4
+        },
+        {
+          "time": 24,
+          "position": [
+            -14,
+            7,
+            -2
+          ],
+          "lookAt": [
+            0,
+            2,
+            0
+          ],
+          "fov": 61,
+          "roll": 5
+        },
+        {
+          "time": 31,
+          "position": [
+            -8,
+            10,
+            -8
+          ],
+          "lookAt": [
+            4,
+            2,
+            0
+          ],
+          "fov": 57,
+          "roll": 0
+        },
+        {
+          "time": 37,
+          "position": [
+            9,
+            6.1,
+            -1.7
+          ],
+          "lookAt": [
+            -7,
+            2,
+            0
+          ],
+          "fov": 67,
+          "roll": -4
+        },
+        {
+          "time": 42,
+          "position": [
+            -10,
+            5.8,
+            -1.6
+          ],
+          "lookAt": [
+            -12,
+            2,
+            0
+          ],
+          "fov": 65,
+          "roll": 4
+        },
+        {
+          "time": 49,
+          "position": [
+            -13,
+            12,
+            4
+          ],
+          "lookAt": [
+            0,
+            2,
+            0
+          ],
+          "fov": 58,
+          "roll": 5
+        },
+        {
+          "time": 56,
+          "position": [
+            -3,
+            20,
+            2
+          ],
+          "lookAt": [
+            0,
+            1.2,
+            0
+          ],
+          "fov": 51,
+          "roll": 0
+        },
+        {
+          "time": 64,
+          "position": [
+            13,
+            9,
+            7
+          ],
+          "lookAt": [
+            -4,
+            2,
+            0
+          ],
+          "fov": 60,
+          "roll": -5
+        },
+        {
+          "time": 69,
+          "position": [
+            9,
+            5.8,
+            1.5
+          ],
+          "lookAt": [
+            -7,
+            2,
+            0
+          ],
+          "fov": 68,
+          "roll": -3
+        },
+        {
+          "time": 74,
+          "position": [
+            -8,
+            6,
+            1.2
+          ],
+          "lookAt": [
+            -12,
+            2,
+            0
+          ],
+          "fov": 67,
+          "roll": 4
+        },
+        {
+          "time": 81,
+          "position": [
+            -13,
+            8,
+            -5
+          ],
+          "lookAt": [
+            1,
+            2,
+            0
+          ],
+          "fov": 62,
+          "roll": 4
+        },
+        {
+          "time": 90,
+          "position": [
+            2,
+            14,
+            -10
+          ],
+          "lookAt": [
+            0,
+            2,
+            0
+          ],
+          "fov": 54,
+          "roll": -3
+        },
+        {
+          "time": 100,
+          "position": [
+            12,
+            10,
+            9
+          ],
+          "lookAt": [
+            -1,
+            2,
+            0
+          ],
+          "fov": 57,
+          "roll": 2
+        },
+        {
+          "time": 108,
+          "position": [
+            0,
+            8,
+            17
+          ],
+          "lookAt": [
+            0,
+            2,
+            0
+          ],
+          "fov": 52,
+          "roll": 0
+        }
+      ],
+      "bindings": {
+        "speed": {
+          "source": "beat",
+          "multiplier": 0.3,
+          "min": 0,
+          "max": 0.3,
+          "attack": 0.08,
+          "decay": 0.7
+        },
+        "fov": {
+          "source": "bass",
+          "multiplier": 1.5,
+          "min": 0,
+          "max": 1.5,
+          "attack": 0.15,
+          "decay": 0.6
+        }
+      },
+      "path": "camera-flight"
+    },
+    "objects": [
+      {
+        "type": "plane",
+        "position": [
+          0,
+          -0.12,
+          0
+        ],
+        "scale": [
+          28,
+          0.12,
+          10
+        ],
+        "color": "#000000"
+      },
+      {
+        "type": "box",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.25,
+          1,
+          0.65
+        ],
+        "color": "#59d9fa",
+        "count": 64,
+        "spacing": 0.38,
+        "fft": {
+          "low": 30,
+          "high": 16000,
+          "min": 0.1,
+          "max": 5,
+          "attack": 0.07,
+          "decay": 0.35
+        },
+        "gradient": [
+          "#28e7d2",
+          "#2789ff",
+          "#854dff",
+          "#ff4ca4"
+        ],
+        "emission": 0.03,
+        "opacity": 0.95,
+        "bindings": {
+          "positionZ": {
+            "source": "bass",
+            "multiplier": 0.08,
+            "min": 0,
+            "max": 0.08,
+            "attack": 0.1,
+            "decay": 0.4
+          },
+          "rotationY": {
+            "source": "mid",
+            "multiplier": 3,
+            "min": 0,
+            "max": 3,
+            "attack": 0.15,
+            "decay": 0.5
+          },
+          "scaleX": {
+            "source": "bass",
+            "multiplier": 0.07,
+            "min": 0,
+            "max": 0.07,
+            "attack": 0.1,
+            "decay": 0.4
+          },
+          "colorR": {
+            "source": "treble",
+            "multiplier": 0.08,
+            "min": 0,
+            "max": 0.08,
+            "attack": 0.1,
+            "decay": 0.5
+          },
+          "emission": {
+            "source": "mid",
+            "multiplier": 0.08,
+            "min": 0,
+            "max": 0.08,
+            "attack": 0.1,
+            "decay": 0.5
+          },
+          "opacity": {
+            "source": "rms",
+            "multiplier": 0.05,
+            "min": 0,
+            "max": 0.05,
+            "attack": 0.1,
+            "decay": 0.5
+          },
+          "scaleZ": {
+            "source": "bass",
+            "multiplier": 0.16,
+            "min": 0,
+            "max": 0.16,
+            "attack": 0.1,
+            "decay": 0.4
+          }
+        }
+      }
+    ],
+    "canvas": {
+      "opacity": 1,
+      "blend": "normal",
+      "background": "#000000"
+    },
+    "lighting": {
+      "intensity": 0.88,
+      "bindings": {
+        "intensity": {
+          "source": "bass",
+          "multiplier": 0.12,
+          "min": 0,
+          "max": 0.12,
+          "attack": 0.1,
+          "decay": 0.5
+        }
+      }
+    },
+    "paths": [
+      {
+        "id": "camera-flight",
+        "type": "catmullRom",
+        "closed": true,
+        "loop": true,
+        "duration": 108,
+        "points": [
+          [
+            0,
+            8,
+            17
+          ],
+          [
+            11,
+            7,
+            5
+          ],
+          [
+            12,
+            5.9,
+            1.8
+          ],
+          [
+            -9,
+            5.7,
+            1.5
+          ],
+          [
+            -14,
+            7,
+            -2
+          ],
+          [
+            -8,
+            10,
+            -8
+          ],
+          [
+            9,
+            6.1,
+            -1.7
+          ],
+          [
+            -10,
+            5.8,
+            -1.6
+          ],
+          [
+            -13,
+            12,
+            4
+          ],
+          [
+            -3,
+            20,
+            2
+          ],
+          [
+            13,
+            9,
+            7
+          ],
+          [
+            9,
+            5.8,
+            1.5
+          ],
+          [
+            -8,
+            6,
+            1.2
+          ],
+          [
+            -13,
+            8,
+            -5
+          ],
+          [
+            2,
+            14,
+            -10
+          ],
+          [
+            12,
+            10,
+            9
+          ]
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "progress": 0.0,
+            "easing": "smoothstep"
+          },
+          {
+            "time": 9,
+            "progress": 0.0625,
+            "easing": "linear"
+          },
+          {
+            "time": 14,
+            "progress": 0.125,
+            "easing": "linear"
+          },
+          {
+            "time": 19,
+            "progress": 0.1875,
+            "easing": "linear"
+          },
+          {
+            "time": 24,
+            "progress": 0.25,
+            "easing": "smoothstep"
+          },
+          {
+            "time": 31,
+            "progress": 0.3125,
+            "easing": "linear"
+          },
+          {
+            "time": 37,
+            "progress": 0.375,
+            "easing": "linear"
+          },
+          {
+            "time": 42,
+            "progress": 0.4375,
+            "easing": "linear"
+          },
+          {
+            "time": 49,
+            "progress": 0.5,
+            "easing": "smoothstep"
+          },
+          {
+            "time": 56,
+            "progress": 0.5625,
+            "easing": "linear"
+          },
+          {
+            "time": 64,
+            "progress": 0.625,
+            "easing": "linear"
+          },
+          {
+            "time": 69,
+            "progress": 0.6875,
+            "easing": "linear"
+          },
+          {
+            "time": 74,
+            "progress": 0.75,
+            "easing": "linear"
+          },
+          {
+            "time": 81,
+            "progress": 0.8125,
+            "easing": "smoothstep"
+          },
+          {
+            "time": 90,
+            "progress": 0.875,
+            "easing": "linear"
+          },
+          {
+            "time": 100,
+            "progress": 0.9375,
+            "easing": "linear"
+          },
+          {
+            "time": 108,
+            "progress": 1.0,
+            "easing": "smoothstep"
+          }
+        ]
+      }
+    ]
+  }
+}

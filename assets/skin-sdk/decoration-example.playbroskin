@@ -1,0 +1,50 @@
+{
+  "formatVersion": 1,
+  "name": "Aurora anchored accents",
+  "author": "BroSuite",
+  "decorations": [
+    {
+      "x": 4,
+      "y": 5,
+      "width": 20,
+      "height": 20,
+      "shape": "ellipse",
+      "color": "#A66AFF",
+      "opacity": 22,
+      "anchor": "top-left"
+    },
+    {
+      "x": 96,
+      "y": 95,
+      "width": 25,
+      "height": 15,
+      "shape": "diamond",
+      "rotate": 20,
+      "color": "#32C9DD",
+      "opacity": 20,
+      "anchor": "bottom-right",
+      "hideNarrow": true
+    }
+  ],
+  "design": {
+    "theme": {
+      "surface": "#111827",
+      "text": "#FFFFFF",
+      "accent": "#A66AFF"
+    }
+  },
+  "breakpoints": [
+    {
+      "maxWidth": 600,
+      "view": {
+        "components": {
+          "trackInfo": {
+            "fontSize": 14,
+            "align": "center"
+          }
+        }
+      }
+    }
+  ],
+  "narrowMaxWidth": 360
+}

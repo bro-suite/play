@@ -1,0 +1,167 @@
+{
+  "formatVersion": 1,
+  "name": "System",
+  "author": "BroSuite",
+  "design": {
+    "theme": {
+      "surface": "#E9EFF3",
+      "text": "#162B39",
+      "accent": "#177B69",
+      "font": "system",
+      "cornerRadius": 9,
+      "windowColor": "system"
+    },
+    "components": {
+      "surface": {
+        "border": "#A7BBC7",
+        "borderWidth": 1
+      },
+      "titleBar": {
+        "background": "#D5E3EB",
+        "color": "#172F3D",
+        "border": "#B3C7D2",
+        "borderWidth": 1
+      },
+      "stage": {
+        "background": "#F8FBFC",
+        "border": "#B9CCD5",
+        "borderWidth": 1,
+        "radius": 8,
+        "boxShadow": {
+          "color": "#00000033",
+          "x": 0,
+          "y": 1,
+          "blur": 3,
+          "inset": true
+        }
+      },
+      "trackInfo": {
+        "font": "system",
+        "fontSize": 14,
+        "weight": 650,
+        "boxShadow": {
+          "color": "#00000028",
+          "blur": 2,
+          "y": 1
+        },
+        "textShadow": {
+          "color": "#00000000",
+          "blur": 0
+        }
+      },
+      "artwork": {
+        "background": "#CBDDE4",
+        "color": "#205849",
+        "boxShadow": {
+          "color": "#00000028",
+          "blur": 2,
+          "y": 1
+        }
+      },
+      "transport": {
+        "background": "#E2EBF0",
+        "radius": 8,
+        "padding": 2,
+        "boxShadow": {
+          "color": "#00000022",
+          "y": 1,
+          "blur": 3
+        }
+      },
+      "playPause": {
+        "background": "#9CE5CE",
+        "color": "#12382F",
+        "radius": 7,
+        "boxShadow": {
+          "color": "#00000040",
+          "y": 2,
+          "blur": 4
+        },
+        "transitionMs": 160
+      },
+      "previous": {
+        "color": "#203E4D"
+      },
+      "next": {
+        "color": "#203E4D"
+      },
+      "stop": {
+        "color": "#203E4D"
+      },
+      "shuffle": {
+        "color": "#203E4D"
+      },
+      "repeat": {
+        "color": "#203E4D"
+      },
+      "playlistToggle": {
+        "color": "#203E4D"
+      },
+      "timeline": {
+        "color": "#355967",
+        "font": "system",
+        "fontSize": 10
+      },
+      "volume": {
+        "color": "#355967"
+      },
+      "tools": {
+        "background": "#E9EFF3"
+      },
+      "playlist": {
+        "background": "#EDF4F7",
+        "color": "#17313E",
+        "radius": 8,
+        "boxShadow": {
+          "color": "#00000025",
+          "y": 1,
+          "blur": 3,
+          "inset": true
+        }
+      },
+      "playlistRow": {
+        "color": "#17313E",
+        "active": {
+          "background": "#BDDCD4",
+          "color": "#143A30"
+        }
+      },
+      "equalizer": {
+        "background": "#E2EBF0",
+        "color": "#17313E"
+      },
+      "brand": {
+        "font": "system",
+        "weight": 650,
+        "fontSize": 14
+      },
+      "open": {
+        "fontSize": 10
+      },
+      "folder": {
+        "fontSize": 10
+      },
+      "captions": {
+        "fontSize": 10
+      },
+      "visualMode": {
+        "fontSize": 10
+      },
+      "equalizerToggle": {
+        "fontSize": 10
+      },
+      "playlistClear": {
+        "fontSize": 10
+      }
+    }
+  },
+  "modes": {
+    "mini": {
+      "components": {
+        "trackInfo": {
+          "fontSize": 12
+        }
+      }
+    }
+  }
+}

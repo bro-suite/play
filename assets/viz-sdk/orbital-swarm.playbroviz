@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "id": "orbital-swarm",
+  "name": "Orbital Swarm",
+  "scene": {
+    "background": "#120A23",
+    "trail": 0.8,
+    "layers": [
+      {
+        "type": "polygon",
+        "sides": 6,
+        "radius": {
+          "input": "bass",
+          "range": [
+            0.12,
+            0.42
+          ]
+        },
+        "rotate": {
+          "input": "saw",
+          "range": [
+            0,
+            360
+          ],
+          "period": 10
+        },
+        "gradient": [
+          "#30174B",
+          "#AD57FF"
+        ],
+        "stroke": "#E6D4FF"
+      },
+      {
+        "type": "particles",
+        "x": {
+          "input": "sine",
+          "range": [
+            0.25,
+            0.75
+          ],
+          "period": 3
+        },
+        "y": {
+          "input": "sine",
+          "range": [
+            0.25,
+            0.75
+          ],
+          "period": 3,
+          "phase": 0.25
+        },
+        "emit": "beat",
+        "rate": 35,
+        "life": 2,
+        "speed": 0.55,
+        "radius": 0.015,
+        "fill": "#EAD392",
+        "blend": "add",
+        "glow": 8
+      },
+      {
+        "type": "circle",
+        "repeat": 15,
+        "spread": 0.8,
+        "y": {
+          "input": "treble",
+          "range": [
+            0.78,
+            0.55
+          ]
+        },
+        "radius": {
+          "input": "index",
+          "range": [
+            0.006,
+            0.04
+          ]
+        },
+        "hue": {
+          "input": "index",
+          "range": [
+            245,
+            335
+          ]
+        },
+        "blend": "screen"
+      }
+    ]
+  }
+}

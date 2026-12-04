@@ -1,0 +1,22 @@
+{
+  "formatVersion": 1,
+  "id": "starter",
+  "name": "Bass Orbit",
+  "scene": {
+    "background": "#0B1020",
+    "layers": [
+      {
+        "type": "circle",
+        "radius": {
+          "input": "bass",
+          "range": [
+            0.06,
+            0.32
+          ],
+          "smoothingMs": 120
+        },
+        "fill": "#6EE7FF"
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "baseVals": {
+    "wave_a": 0.85,
+    "wave_thick": 1,
+    "wave_mode": 2,
+    "wave_r": 0.15,
+    "wave_g": 1,
+    "wave_b": 0.75,
+    "zoom": 1.015,
+    "decay": 0.96,
+    "warp": 0.25
+  },
+  "shapes": [
+    {
+      "baseVals": {
+        "enabled": 0
+      }
+    },
+    {
+      "baseVals": {
+        "enabled": 0
+      }
+    },
+    {
+      "baseVals": {
+        "enabled": 0
+      }
+    },
+    {
+      "baseVals": {
+        "enabled": 0
+      }
+    }
+  ],
+  "waves": [
+    {
+      "baseVals": {
+        "enabled": 0
+      }
+    },
+    {
+      "baseVals": {
+        "enabled": 0
+      }
+    },
+    {
+      "baseVals": {
+        "enabled": 0
+      }
+    },
+    {
+      "baseVals": {
+        "enabled": 0
+      }
+    }
+  ],
+  "version": 2,
+  "warp": "",
+  "comp": "",
+  "init_eqs_eel": "",
+  "frame_eqs_eel": "rot=0.012*sin(time)+0.025*bass; wave_b=0.6+0.4*sin(time);",
+  "pixel_eqs_eel": "zoom=zoom+0.015*sin(12*y+time);"
+}

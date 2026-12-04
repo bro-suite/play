@@ -1,0 +1,207 @@
+{
+  "formatVersion": 1,
+  "id": "net.brosuite.path-engine-example",
+  "name": "Path Engine 3D Example",
+  "author": "BroSuite",
+  "scene": {
+    "renderer": "webgl3d",
+    "background": "#000000",
+    "layers": [],
+    "canvas": {
+      "opacity": 1,
+      "blend": "normal",
+      "background": "#000000"
+    },
+    "paths": [
+      {
+        "id": "figure-eight",
+        "type": "bezier",
+        "closed": true,
+        "loop": true,
+        "duration": 18,
+        "points": [
+          [
+            -4,
+            2,
+            0
+          ],
+          [
+            -4,
+            2,
+            6
+          ],
+          [
+            4,
+            2,
+            6
+          ],
+          [
+            4,
+            2,
+            0
+          ],
+          [
+            4,
+            2,
+            -6
+          ],
+          [
+            -4,
+            2,
+            -6
+          ],
+          [
+            -4,
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "camera-orbit",
+        "type": "catmullRom",
+        "closed": true,
+        "loop": true,
+        "duration": 24,
+        "points": [
+          [
+            0,
+            9,
+            15
+          ],
+          [
+            15,
+            9,
+            0
+          ],
+          [
+            0,
+            9,
+            -15
+          ],
+          [
+            -15,
+            9,
+            0
+          ]
+        ]
+      }
+    ],
+    "camera": {
+      "duration": 24,
+      "path": "camera-orbit",
+      "lookAtObject": "moving-box",
+      "keys": [
+        {
+          "time": 0,
+          "position": [
+            0,
+            9,
+            15
+          ],
+          "lookAt": [
+            0,
+            1,
+            0
+          ],
+          "fov": 50,
+          "roll": 0
+        },
+        {
+          "time": 12,
+          "position": [
+            0,
+            9,
+            -15
+          ],
+          "lookAt": [
+            0,
+            1,
+            0
+          ],
+          "fov": 50,
+          "roll": 4
+        },
+        {
+          "time": 24,
+          "position": [
+            0,
+            9,
+            15
+          ],
+          "lookAt": [
+            0,
+            1,
+            0
+          ],
+          "fov": 50,
+          "roll": 0
+        }
+      ],
+      "bindings": {
+        "speed": {
+          "source": "beat",
+          "multiplier": 0.2,
+          "attack": 0.1,
+          "decay": 0.5
+        }
+      }
+    },
+    "lighting": {
+      "intensity": 1.2,
+      "path": "figure-eight",
+      "bindings": {
+        "speed": {
+          "source": "bass",
+          "multiplier": 0.1
+        }
+      }
+    },
+    "objects": [
+      {
+        "type": "plane",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          25,
+          0.1,
+          18
+        ],
+        "color": "#101520"
+      },
+      {
+        "id": "moving-box",
+        "type": "box",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          2,
+          1
+        ],
+        "color": "#56ccff",
+        "path": "figure-eight",
+        "orientToPath": true,
+        "bindings": {
+          "pathSpeed": {
+            "source": "bass",
+            "multiplier": 0.15,
+            "attack": 0.1,
+            "decay": 0.5
+          }
+        }
+      }
+    ]
+  }
+}

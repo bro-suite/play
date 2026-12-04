@@ -1,0 +1,150 @@
+{
+  "formatVersion": 1,
+  "id": "net.brosuite.bpm",
+  "name": "BPM",
+  "author": "BroSuite",
+  "scene": {
+    "renderer": "webgl3d",
+    "background": "#000000",
+    "layers": [],
+    "camera": {
+      "duration": 60,
+      "keys": [
+        {
+          "time": 0,
+          "position": [
+            0,
+            1.65,
+            3.57075
+          ],
+          "lookAt": [
+            0,
+            1.65,
+            0
+          ],
+          "fov": 100
+        },
+        {
+          "time": 60,
+          "position": [
+            0,
+            1.65,
+            3.57075
+          ],
+          "lookAt": [
+            0,
+            1.65,
+            0
+          ],
+          "fov": 100
+        }
+      ]
+    },
+    "lighting": {
+      "intensity": 1
+    },
+    "objects": [
+      {
+        "type": "number3d",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3.4,
+          4.7,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "spin": [
+          0,
+          0,
+          0
+        ],
+        "color": "#d7a928",
+        "emission": 0.05,
+        "number": {
+          "source": "bpm",
+          "rounding": "round",
+          "extrusion": 0.55,
+          "bevel": 0.05,
+          "spacing": 0.9,
+          "alignment": "center",
+          "font": "sans"
+        },
+        "visibility": {
+          "source": "bpm",
+          "op": "gt",
+          "value": 0
+        },
+        "material": {
+          "preset": "gold"
+        }
+      },
+      {
+        "type": "torus",
+        "position": [
+          0,
+          0.5,
+          0
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ],
+        "spin": [
+          0,
+          0,
+          50
+        ],
+        "scale": [
+          2,
+          2,
+          2
+        ],
+        "color": "#d7a928",
+        "emission": 0.16,
+        "segments": 32,
+        "tube": 0.12,
+        "arc": 285,
+        "visibility": {
+          "source": "bpm",
+          "op": "lte",
+          "value": 0
+        }
+      }
+    ],
+    "canvas": {
+      "opacity": 1,
+      "blend": "normal",
+      "background": "#000000"
+    },
+    "labels": [
+      {
+        "text": "Analyzing BPM...",
+        "x": 0.5,
+        "y": 0.83,
+        "color": "#d7a928",
+        "visibility": {
+          "source": "bpm",
+          "op": "lte",
+          "value": 0
+        }
+      }
+    ],
+    "reflectionEnvironment": {
+      "texture": "assets/studio.png",
+      "brightness": 1,
+      "orientation": 0
+    }
+  },
+  "assets": {
+    "assets/studio.png": "data:image/png;base64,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"
+  }
+}
