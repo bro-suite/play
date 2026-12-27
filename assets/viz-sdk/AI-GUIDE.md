@@ -1,5 +1,7 @@
 # PlayBro Visualization SDK · format 1
 
+**AI Bridge: Bring Your Own AI.**
+
 A .playbroviz is UTF-8 JSON. Create it in any editor or ask an AI to write it. No service or plugin is required. Open Visualizations (✦), select Import visualization, and choose one JSON or .playbroviz plus its optional images. The scene previews over the current music. Apply saves the active choice and quality. Close, Escape or click outside to restore the applied choice. Reimport the same id to replace its library entry. Export includes the images in one file. Delete removes the library entry. Follow skin or player restores automatic selection. The ⛶ beside ✦ sends only the visualizer into fullscreen. Exit with Escape or the system fullscreen control.
 
 ## Structure and coordinates

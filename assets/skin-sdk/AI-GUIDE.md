@@ -1,5 +1,7 @@
 # PlayBro Skin SDK · version 1
 
+**AI Bridge: Bring Your Own AI.**
+
 A skin is UTF-8 JSON with the extension .playbroskin (ordinary .json also imports). Edit it in any text editor. Start with {"formatVersion":1,"name":"My skin"} and add only the overrides you need. Each import is a separate library entry. Use the sample files as starting points.
 
 ## Import and assets
